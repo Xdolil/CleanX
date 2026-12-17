@@ -1,0 +1,65 @@
+/* ---------- Modal ---------- */
+.modal-backdrop { position: fixed; inset: 0; z-index: 40; background: var(--backdrop); display: grid; place-items: center; padding: 20px; overflow-y: auto; }
+.modal {
+  position: relative; width: min(620px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; background: var(--surface-lowest);
+  border: 2px solid var(--outline); border-radius: 16px; box-shadow: 6px 6px 0 var(--outline); padding: 24px;
+  display: flex; flex-direction: column; gap: 12px; animation: cartoon-pop 0.3s var(--ease);
+}
+.modal-wide { width: min(760px, 100%); }
+.modal h2 { font-size: 1.4rem; overflow-wrap: anywhere; }
+.modal-size { font-family: var(--font-headline); font-size: 1.05rem; }
+.modal-summary { font-size: 0.9rem; color: var(--on-surface-variant); }
+.modal-close {
+  position: absolute; top: 12px; right: 12px; min-width: 40px; min-height: 40px; padding: 0 10px; border-radius: 12px;
+  border: 2px solid var(--outline); background: var(--surface-low); font-family: var(--font-headline); font-size: 0.82rem; box-shadow: var(--shadow-btn);
+}
+.modal-close:hover { background: var(--primary); }
+.alerts { display: flex; flex-direction: column; gap: 10px; max-height: 320px; overflow-y: auto; }
+.alert { border: 2px solid var(--outline); border-left-width: 8px; border-radius: 12px; padding: 10px 12px; background: var(--surface-low); display: flex; flex-direction: column; gap: 4px; }
+.alert b { font-family: var(--font-headline); font-size: 0.85rem; }
+.alert p { font-size: 0.86rem; }
+.alert small { font-family: var(--font-mono); font-size: 0.74rem; color: var(--on-surface-variant); overflow-wrap: anywhere; }
+.alert.critical { border-left-color: var(--error); background: var(--error-container); color: var(--on-error-container); }
+.alert.important { border-left-color: var(--warning); background: var(--warning-container); color: var(--on-warning-container); }
+.alert.safe { border-left-color: var(--success); background: var(--success-container); color: var(--on-success-container); }
+.warning { border: 2px solid var(--outline); border-radius: 12px; padding: 12px 14px; background: var(--warning-container); color: var(--on-warning-container); display: flex; flex-direction: column; gap: 4px; }
+.warning h3 { font-size: 0.95rem; }
+.warning p { font-size: 0.86rem; }
+.confirm-label { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-headline); font-size: 0.88rem; }
+.confirm-label code { font-size: 0.82rem; background: var(--surface-low); border: 2px solid var(--outline); border-radius: 8px; padding: 4px 8px; align-self: flex-start; overflow-wrap: anywhere; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; padding-top: 4px; }
+
+/* ---------- Motion ---------- */
+@keyframes cartoon-pop { 0% { opacity: 0; transform: scale(0.94) translateY(6px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes cartoon-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .btn:hover:not(:disabled), .cat-card:hover, .icon-btn:hover, .tool-link:hover:not(:disabled) { transform: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .workspace:has(.sidebar) { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+  .cat-grid { grid-template-columns: minmax(0, 1fr); }
+  .metric-row, .metric-row-4 { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .topbar-inner { padding: 10px 14px; }
+  .workspace { padding: 16px 14px 36px; }
+  .tabs { width: 100%; }
+  .tab { flex: 0 0 auto; justify-content: center; padding: 8px 10px; }
+  .item-row { padding: 12px 14px; }
+  .panel > *:not(.item-list) { padding-left: 14px; padding-right: 14px; }
+  .row-size { margin-left: auto; }
+  .item-row .btn { flex: 1 1 100%; }
+  .bar-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .bar-track { grid-column: 1 / -1; }
+  .modal { padding: 18px; }
+  .modal-actions .btn { flex: 1 1 160px; }
+}

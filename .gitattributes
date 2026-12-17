@@ -1,0 +1,24 @@
+# Normalize line endings for text files across platforms.
+* text=auto
+
+# Sources
+*.rs text
+*.ts text
+*.tsx text
+*.js text
+*.css text
+*.html text
+*.json text
+*.toml text
+*.yaml text
+*.yml text
+*.md text
+*.svg text
+*.cjs text
+
+# Binary
+*.png binary
+*.ico binary
+*.icns binary
+*.woff binary
+*.woff2 binary

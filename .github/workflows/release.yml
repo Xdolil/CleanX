@@ -1,0 +1,105 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - name: Build installers and updater signatures
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: npm run tauri build
+      - name: Upload unsigned installers for SignPath
+        id: upload-unsigned
+        if: ${{ env.SIGNPATH_API_TOKEN != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-installers
+          path: |
+            src-tauri/target/release/bundle/nsis/*-setup.exe
+            src-tauri/target/release/bundle/msi/*.msi
+      - name: Sign installers with SignPath
+        if: ${{ env.SIGNPATH_API_TOKEN != '' }}
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ env.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_CONFIGURATION_SLUG }}
+          github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
+          wait-for-completion-timeout-in-seconds: 1200
+          output-artifact-directory: signed
+      - name: Use signed installers and re-sign updater files
+        if: ${{ env.SIGNPATH_API_TOKEN != '' }}
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          $signed = Get-ChildItem signed -Recurse -File
+          $setup = $signed | Where-Object Name -like '*-setup.exe' | Select-Object -First 1
+          $msi = $signed | Where-Object Extension -eq '.msi' | Select-Object -First 1
+          if (-not $setup -or -not $msi) { throw 'Signed MSI or NSIS installer missing from SignPath output' }
+          $nsisDir = 'src-tauri/target/release/bundle/nsis'
+          $msiDir = 'src-tauri/target/release/bundle/msi'
+          Copy-Item $setup.FullName (Join-Path $nsisDir $setup.Name) -Force
+          Copy-Item $msi.FullName (Join-Path $msiDir $msi.Name) -Force
+          $setupPath = Join-Path $nsisDir $setup.Name
+          $msiPath = Join-Path $msiDir $msi.Name
+          npx tauri signer sign $setupPath
+          if ($LASTEXITCODE -ne 0) { throw 'Updater signature of the NSIS installer failed' }
+          npx tauri signer sign $msiPath
+          if ($LASTEXITCODE -ne 0) { throw 'Updater signature of the MSI installer failed' }
+      - name: Build latest.json updater manifest
+        shell: pwsh
+        run: |
+          $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          $tag = '${{ github.ref_name }}'
+          $setup = Get-ChildItem 'src-tauri/target/release/bundle/nsis' -Filter '*-setup.exe' | Select-Object -First 1
+          $sig = (Get-Content ($setup.FullName + '.sig') -Raw).Trim()
+          $asset = [uri]::EscapeDataString($setup.Name)
+          $url = "https://github.com/${{ github.repository }}/releases/download/$tag/$asset"
+          $manifest = [ordered]@{
+            version = $version
+            notes = "CleanX $version"
+            pub_date = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
+            platforms = @{ 'windows-x86_64' = [ordered]@{ signature = $sig; url = $url } }
+          }
+          $manifest | ConvertTo-Json -Depth 5 | Set-Content latest.json -Encoding utf8
+          Get-Content latest.json
+      - name: Publish GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = '${{ github.ref_name }}'
+          $files = @()
+          $files += (Get-ChildItem 'src-tauri/target/release/bundle/nsis' -Filter '*-setup.exe*' | Select-Object -ExpandProperty FullName)
+          $files += (Get-ChildItem 'src-tauri/target/release/bundle/msi' -Filter '*.msi*' | Select-Object -ExpandProperty FullName)
+          $files += 'latest.json'
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag @files --clobber
+          } else {
+            gh release create $tag @files --title "CleanX $tag" --notes "CleanX $tag - Windows x64 installers (MSI and NSIS) and the signed updater manifest latest.json."
+          }

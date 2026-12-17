@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Fenêtre principale","local":true,"windows":["main"],"permissions":["core:default","core:app:allow-version","updater:default","process:allow-restart"]}}

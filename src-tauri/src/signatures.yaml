@@ -1,0 +1,211 @@
+- id: ollama
+  name: Ollama
+  category: runtime
+  processes: [ollama]
+  paths: ['{home}/.ollama', '{appdata}/Ollama', '{localappdata}/Programs/Ollama', '/Applications/Ollama.app']
+- id: lmstudio
+  name: LM Studio
+  category: runtime
+  processes: [LM Studio, LM Studio.exe]
+  paths: ['{home}/.lmstudio', '{appdata}/LM Studio', '/Applications/LM Studio.app']
+- id: ollama-models
+  name: Modèles Ollama
+  category: models
+  processes: [ollama]
+  paths: ['{home}/.ollama/models']
+- id: lmstudio-models
+  name: Modèles LM Studio
+  category: models
+  processes: [LM Studio]
+  paths: ['{home}/.lmstudio/models']
+- id: jan
+  name: Jan
+  category: runtime
+  processes: [Jan]
+  paths: ['{home}/jan', '{appdata}/Jan', '/Applications/Jan.app']
+- id: gpt4all
+  name: GPT4All
+  category: runtime
+  processes: [gpt4all]
+  paths: ['{home}/.local/share/nomic.ai/GPT4All', '{appdata}/nomic.ai/GPT4All', '/Applications/GPT4All.app']
+- id: claude-desktop
+  name: Claude Desktop
+  category: app
+  processes: [Claude]
+  paths: ['{appdata}/Claude', '{home}/Library/Application Support/Claude', '/Applications/Claude.app']
+- id: chatgpt-desktop
+  name: ChatGPT Desktop
+  category: app
+  processes: [ChatGPT]
+  paths: ['{appdata}/com.openai.chat', '{home}/Library/Application Support/com.openai.chat', '/Applications/ChatGPT.app']
+- id: kimi-desktop
+  name: Kimi Desktop
+  category: app
+  processes: [Kimi]
+  paths: ['{appdata}/Kimi', '/Applications/Kimi.app']
+- id: comfyui
+  name: ComfyUI
+  category: runtime
+  processes: [ComfyUI]
+  paths: ['{home}/ComfyUI', '{home}/Documents/ComfyUI']
+- id: automatic1111
+  name: Automatic1111
+  category: runtime
+  processes: []
+  paths: ['{home}/stable-diffusion-webui']
+- id: llamacpp
+  name: llama.cpp
+  category: runtime
+  processes: [llama-server]
+  paths: ['{home}/llama.cpp']
+- id: magnitude
+  name: Magnitude
+  category: runtime
+  processes: [magnitude, magnitude-service, Magnitude]
+  paths: ['{home}/.magnitude', '{localappdata}/Programs/Magnitude', '{localappdata}/Programs/Magnitude CLI']
+- id: strata
+  name: Strata
+  category: runtime
+  processes: [strata]
+  paths: ['{home}/.strata', '{localappdata}/Strata', '{home}/Documents/Strata', '{localappdata}/Programs/Strata']
+- id: codex
+  name: OpenAI Codex
+  category: agent
+  processes: [codex]
+  paths: ['{home}/.codex', '{appdata}/npm/node_modules/@openai/codex', '{home}/Library/Application Support/Codex']
+- id: claude-code
+  name: Claude Code
+  category: agent
+  processes: [claude]
+  paths: ['{home}/.claude', '{appdata}/npm/node_modules/@anthropic-ai/claude-code']
+- id: opencode
+  name: OpenCode
+  category: agent
+  processes: [opencode]
+  paths: ['{home}/.opencode', '{home}/.config/opencode']
+- id: kimi-cli
+  name: Kimi CLI
+  category: agent
+  processes: [kimi]
+  paths: ['{home}/.kimi']
+- id: aider
+  name: Aider
+  category: agent
+  processes: [aider]
+  paths: ['{home}/.aider', '{home}/.aider.conf.yml']
+- id: goose
+  name: Goose
+  category: agent
+  processes: [goose]
+  paths: ['{home}/.config/goose']
+- id: open-interpreter
+  name: Open Interpreter
+  category: agent
+  processes: [interpreter]
+  paths: ['{home}/.config/Open Interpreter']
+- id: gemini-cli
+  name: Gemini CLI
+  category: agent
+  processes: [gemini]
+  paths: ['{home}/.gemini', '{appdata}/npm/node_modules/@google/gemini-cli']
+- id: qwen
+  name: Qwen Code
+  category: agent
+  processes: [qwen]
+  paths: ['{home}/.qwen', '{appdata}/npm/node_modules/@qwen-code/qwen-code']
+- id: amp
+  name: Amp
+  category: agent
+  processes: [amp]
+  paths: ['{home}/.amp']
+- id: crush
+  name: Crush
+  category: agent
+  processes: [crush]
+  paths: ['{home}/.crush']
+- id: openclaw
+  name: OpenClaw / Clawdbot
+  category: agent
+  processes: [openclaw, clawdbot]
+  paths: ['{home}/.openclaw', '{home}/.clawdbot', '{appdata}/clawdbot']
+- id: hermes
+  name: Hermes
+  category: agent
+  processes: [hermes, hermes-agent, hermess]
+  paths: ['{home}/.hermes', '{home}/.config/hermes', '{home}/.hermes-agent', '{appdata}/Hermes', '{localappdata}/Hermes']
+- id: cursor
+  name: Cursor
+  category: ide
+  processes: [Cursor]
+  paths: ['{home}/.cursor', '{appdata}/Cursor', '{home}/Library/Application Support/Cursor', '/Applications/Cursor.app']
+- id: windsurf
+  name: Windsurf
+  category: ide
+  processes: [Windsurf]
+  paths: ['{home}/.windsurf', '{appdata}/Windsurf', '{home}/Library/Application Support/Windsurf', '/Applications/Windsurf.app']
+- id: zed
+  name: Zed
+  category: ide
+  processes: [Zed]
+  paths: ['{home}/.config/zed', '/Applications/Zed.app']
+- id: trae
+  name: Trae
+  category: ide
+  processes: [Trae]
+  paths: ['{appdata}/Trae', '/Applications/Trae.app']
+- id: vscode
+  name: VS Code
+  category: ide
+  processes: [Code]
+  paths: ['{home}/.vscode/extensions', '{appdata}/Code', '{home}/Library/Application Support/Code']
+- id: vscodium
+  name: VSCodium
+  category: ide
+  processes: [VSCodium]
+  paths: ['{home}/.vscode-oss/extensions', '{appdata}/VSCodium', '{home}/Library/Application Support/VSCodium']
+- id: jetbrains
+  name: JetBrains IDEs
+  category: ide
+  processes: [idea64, pycharm64, webstorm64]
+  paths: ['{appdata}/JetBrains', '{home}/Library/Application Support/JetBrains']
+- id: huggingface
+  name: Hugging Face Cache
+  category: models
+  processes: []
+  paths: ['{home}/.cache/huggingface']
+- id: cline
+  name: Cline
+  category: extension
+  processes: []
+  child_prefixes: [saoudrizwan.claude-dev]
+  paths: ['{home}/.vscode/extensions', '{home}/.vscode-oss/extensions', '{home}/.cursor/extensions', '{home}/.windsurf/extensions']
+- id: roo-code
+  name: Roo Code
+  category: extension
+  processes: []
+  child_prefixes: [rooveterinaryinc.roo-cline]
+  paths: ['{home}/.vscode/extensions', '{home}/.cursor/extensions', '{home}/.windsurf/extensions']
+- id: continue
+  name: Continue
+  category: extension
+  processes: []
+  child_prefixes: [continue.continue]
+  paths: ['{home}/.vscode/extensions', '{home}/.cursor/extensions', '{home}/.windsurf/extensions']
+- id: copilot
+  name: GitHub Copilot
+  category: extension
+  processes: []
+  child_prefixes: [github.copilot]
+  paths: ['{home}/.vscode/extensions', '{home}/.cursor/extensions', '{home}/.windsurf/extensions']
+- id: codeium
+  name: Codeium
+  category: extension
+  processes: []
+  child_prefixes: [codeium.codeium]
+  paths: ['{home}/.vscode/extensions', '{home}/.cursor/extensions', '{home}/.windsurf/extensions']
+- id: cody
+  name: Cody
+  category: extension
+  processes: []
+  child_prefixes: [sourcegraph.cody-ai]
+  paths: ['{home}/.vscode/extensions', '{home}/.cursor/extensions', '{home}/.windsurf/extensions']

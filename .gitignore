@@ -1,0 +1,24 @@
+node_modules/
+.npm-cache/
+dist/
+src-tauri/target/
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.log
+*.tsbuildinfo
+*.pdb
+_rail-check.html
+_responsive-check.html
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
