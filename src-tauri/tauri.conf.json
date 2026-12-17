@@ -17,7 +17,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEUxRDczMDlCNDQ1M0ZBQUEKUldTcStsTkVtekRYNFdZZVd3Vkp1L3dGU2RBL2FiRzVPSm1CbmVmdjM3V1M1ajR1RzY2Yi9XcCsK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDhCQzA3MDFGQTQ0QTVDMDYKUldRR1hFcWtIM0RBaTkxOWQvenVRVXBHV0NkOG45VGRUSFlkcVpKYXZNdUZCdXUraW56L2syWGkK",
       "endpoints": ["https://github.com/Xdolil/CleanX/releases/latest/download/latest.json"],
       "windows": { "installMode": "passive" }
     }
