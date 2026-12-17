@@ -191,32 +191,6 @@ Open the printed address with `?demo` appended (for example `http://127.0.0.1:14
 
 ---
 
-## Releasing
-
-The updater artifacts are enabled, so `npm run tauri build` needs the updater signing key in the environment:
-
-```bash
-$env:TAURI_SIGNING_PRIVATE_KEY = "<private key content or path>"
-# $env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = "<password>"   # only if the key has one
-npm run tauri build
-```
-
-To publish a release:
-
-1. Bump the version in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`.
-2. Commit, tag and push:
-
-```bash
-git tag v0.1.1
-git push origin v0.1.1
-```
-
-The `.github/workflows/release.yml` workflow builds the NSIS + MSI installers, submits them to SignPath for code signing (when the signing secrets exist) and publishes a GitHub Release with the installers, their `.sig` files and `latest.json`. Installed copies check for updates once at launch: when a newer version is published, CleanX shows an in-app notification with an **Install update and restart** button, and it downloads and verifies the signed installer from `latest.json` before relaunching. The workflow currently publishes Windows x64 only; macOS and Linux bundles are built with `npm run tauri build` on their own OS (or on `macos-latest` / `ubuntu-latest` CI runners) and attached to the release by hand.
-
-See [CHANGELOG.md](CHANGELOG.md) for the release history.
-
----
-
 ## Privacy & data
 
 - **Local only.** All data lives under `%LOCALAPPDATA%\cleanx` (vault, quarantine, `state.db`, `audit.jsonl`). On first launch after the rename, the previous `ai-sweep-vault` folder is moved there by a plain rename — no data is copied or deleted.
